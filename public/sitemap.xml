@@ -1,51 +1,310 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Core Public Frontend Pages -->
   <url>
-    <loc>http://127.0.0.1:8000</loc>
-    <lastmod>2026-11-17T19:45:00+05:30</lastmod>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>http://127.0.0.1:8000/about</loc>
-    <lastmod>2026-11-17T19:45:00+05:30</lastmod>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/about</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://127.0.0.1:8000/features</loc>
-    <lastmod>2026-11-17T19:45:00+05:30</lastmod>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/features</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>http://127.0.0.1:8000/modules</loc>
-    <lastmod>2026-11-17T19:45:00+05:30</lastmod>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/modules</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://127.0.0.1:8000/products</loc>
-    <lastmod>2026-11-17T19:45:00+05:30</lastmod>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>http://127.0.0.1:8000/pricing</loc>
-    <lastmod>2026-11-17T19:45:00+05:30</lastmod>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/catalog</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/pricing</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://127.0.0.1:8000/contact</loc>
-    <lastmod>2026-11-17T19:45:00+05:30</lastmod>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/contact</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>http://127.0.0.1:8000/blogs</loc>
-    <lastmod>2026-11-17T19:45:00+05:30</lastmod>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/blogs</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <!-- Catalog Asset Categories -->
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?category=Electronics</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?category=Apparel</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?category=Home+%26+Kitchen</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?category=Office</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Logistics Blog Topics -->
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/blogs?category=Logistics</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/blogs?category=Management</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/blogs?category=Tutorials</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/blogs?category=Technology</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/blogs?category=Finance</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/blogs?category=Compliance</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- StockFlow Catalog Inventory Items -->
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=1</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=2</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=3</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=4</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=5</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=6</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=7</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=8</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=9</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=10</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=11</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=12</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=13</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=14</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=15</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=16</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=17</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=18</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=19</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=20</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=21</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=22</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=23</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=24</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=25</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=26</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=27</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=28</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=29</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=30</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://inventorymanagesuite.sortiqsolutions.com/products?item=31</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

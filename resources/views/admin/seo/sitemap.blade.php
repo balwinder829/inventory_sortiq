@@ -12,7 +12,7 @@
             </p>
         </div>
         <div class="d-flex gap-2">
-            <a href="{{ url('/sitemap.xml') }}" target="_blank" class="btn btn-outline-primary">
+            <a href="{{ $liveSitemapUrl ?? url('/sitemap.xml') }}" target="_blank" class="btn btn-outline-primary">
                 <i class="bx bx-link-external me-1"></i> View Live sitemap.xml
             </a>
             <form action="{{ route('admin.seo.sitemap.generate') }}" method="POST">

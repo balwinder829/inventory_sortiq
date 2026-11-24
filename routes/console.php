@@ -22,4 +22,11 @@ Schedule::command('notify:lowstock')
     ->runInBackground()
     ->cron('0 9,15,21 * * *');
 
+Schedule::command('sitemap:generate')
+    ->daily()
+    ->at('03:00')
+    ->withoutOverlapping()
+    ->runInBackground();
+
+
 

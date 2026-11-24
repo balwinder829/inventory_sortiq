@@ -5,4 +5,4 @@ Disallow: /login
 Disallow: /register
 Allow: /
 
-Sitemap: http://127.0.0.1:8000/sitemap.xml
+Sitemap: https://inventorymanagesuite.sortiqsolutions.com/sitemap.xml

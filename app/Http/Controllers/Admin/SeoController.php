@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\SeoMeta;
 use App\Models\SeoSetting;
 use App\Models\Item;
+use App\Models\Product;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\File;
@@ -17,7 +19,42 @@ class SeoController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth')->except(['renderSitemap', 'renderRobots']);
+    }
+
+    /**
+     * Resolve base site URL (defaults to production live domain)
+     */
+    public function getBaseSiteUrl(): string
+    {
+        // 1. If running under HTTP request with a real domain host
+        if (request() && request()->getHost() && !in_array(request()->getHost(), ['localhost', '127.0.0.1'])) {
+            return rtrim(request()->root(), '/');
+        }
+
+        // 2. Fallback to configured app.url if it is not localhost
+        $appUrl = config('app.url');
+        if (!empty($appUrl) && !str_contains($appUrl, 'localhost') && !str_contains($appUrl, '127.0.0.1')) {
+            return rtrim($appUrl, '/');
+        }
+
+        // 3. Fallback to production live domain
+        return 'https://inventorymanagesuite.sortiqsolutions.com';
+    }
+
+    /**
+     * Build clean absolute URL for path
+     */
+    public function buildFullUrl(string $path): string
+    {
+        $baseUrl = $this->getBaseSiteUrl();
+        $path = trim($path);
+
+        if ($path === '' || $path === '/') {
+            return $baseUrl;
+        }
+
+        return $baseUrl . '/' . ltrim($path, '/');
     }
 
     /**
@@ -104,6 +141,22 @@ class SeoController extends Controller
                 'robots'           => 'index, follow',
                 'changefreq'       => 'daily',
                 'priority'         => 0.9,
+                'is_in_sitemap'    => true,
+            ],
+            [
+                'page_key'         => 'catalog_alias',
+                'page_name'        => 'Catalog Directory',
+                'path'             => '/catalog',
+                'meta_title'       => 'Commercial Catalog Directory - StockFlow Systems',
+                'meta_description' => 'Direct inventory and logistics procurement directory.',
+                'meta_keywords'    => 'catalog directory, inventory procurement',
+                'canonical_url'    => null,
+                'og_title'         => 'Catalog Directory | StockFlow Systems',
+                'og_description'   => 'Direct inventory and logistics procurement directory.',
+                'og_image'         => '/assets/inventory/navbarlogo.png',
+                'robots'           => 'index, follow',
+                'changefreq'       => 'weekly',
+                'priority'         => 0.8,
                 'is_in_sitemap'    => true,
             ],
             [
@@ -237,7 +290,7 @@ class SeoController extends Controller
                         'default_meta_description' => 'StockFlow Systems delivers intelligent enterprise inventory tracking, multi-warehouse stock visibility, and streamlined corporate procurement.',
                         'default_meta_keywords'    => 'inventory management, stock tracking, warehouse logistics, b2b procurement, supply chain',
                         'default_og_image'         => '/assets/inventory/navbarlogo.png',
-                        'robots_txt_content'       => "User-agent: *\nDisallow: /admin/\nDisallow: /portal/\nDisallow: /login\nDisallow: /register\nAllow: /\n\nSitemap: " . url('/sitemap.xml'),
+                        'robots_txt_content'       => "User-agent: *\nDisallow: /admin/\nDisallow: /portal/\nDisallow: /login\nDisallow: /register\nAllow: /\n\nSitemap: " . $this->buildFullUrl('/sitemap.xml'),
                     ]);
                 }
             }
@@ -293,8 +346,8 @@ class SeoController extends Controller
             $settings = null;
         }
 
-        $sitemapUrl = url('/sitemap.xml');
-        $robotsUrl  = url('/robots.txt');
+        $sitemapUrl = $this->buildFullUrl('/sitemap.xml');
+        $robotsUrl  = $this->buildFullUrl('/robots.txt');
 
         return view('admin.seo.index', compact('pages', 'selectedPage', 'settings', 'sitemapUrl', 'robotsUrl'));
     }
@@ -403,7 +456,7 @@ class SeoController extends Controller
         }
 
         if (empty($content)) {
-            $content = "User-agent: *\nDisallow: /admin/\nDisallow: /portal/\nDisallow: /login\nDisallow: /register\nAllow: /\n\nSitemap: " . url('/sitemap.xml');
+            $content = "User-agent: *\nDisallow: /admin/\nDisallow: /portal/\nDisallow: /login\nDisallow: /register\nAllow: /\n\nSitemap: " . $this->buildFullUrl('/sitemap.xml');
         }
 
         return view('admin.seo.robots', compact('content', 'settings'));
@@ -486,8 +539,9 @@ class SeoController extends Controller
         $lastUpdated = File::exists(public_path('sitemap.xml'))
             ? date('Y-m-d H:i:s', File::lastModified(public_path('sitemap.xml')))
             : 'Not Generated Yet';
+        $liveSitemapUrl = $this->buildFullUrl('/sitemap.xml');
 
-        return view('admin.seo.sitemap', compact('urls', 'xmlContent', 'lastUpdated'));
+        return view('admin.seo.sitemap', compact('urls', 'xmlContent', 'lastUpdated', 'liveSitemapUrl'));
     }
 
     /**
@@ -502,75 +556,201 @@ class SeoController extends Controller
     }
 
     /**
-     * Collect URLs for Sitemap
+     * Collect all public URLs for Sitemap
      */
-    protected function collectSitemapUrls(): array
+    public function collectSitemapUrls(): array
     {
         $urls = [];
 
+        // 1. Static and Custom Managed Frontend Pages
         if (Schema::hasTable('seo_metas')) {
             try {
                 $pages = SeoMeta::where('is_in_sitemap', true)->orderBy('priority', 'desc')->get();
                 foreach ($pages as $p) {
-                    $urls[] = [
-                        'loc'        => url($p->path === '/' ? '' : $p->path),
+                    $loc = $this->buildFullUrl($p->path);
+                    $urls[$loc] = [
+                        'loc'        => $loc,
                         'lastmod'    => $p->updated_at ? $p->updated_at->toAtomString() : now()->toAtomString(),
-                        'changefreq' => $p->changefreq,
-                        'priority'   => number_format((float) $p->priority, 1, '.', ''),
+                        'changefreq' => $p->changefreq ?? 'weekly',
+                        'priority'   => number_format((float) ($p->priority ?? 0.8), 1, '.', ''),
                         'title'      => $p->page_name,
                     ];
                 }
             } catch (\Throwable $e) {}
         }
 
-        if (empty($urls)) {
-            $defaultList = $this->getDefaultPagesData();
-            foreach ($defaultList as $p) {
-                if ($p['is_in_sitemap']) {
-                    $urls[] = [
-                        'loc'        => url($p['path'] === '/' ? '' : $p['path']),
+        // Always guarantee all core public pages are included
+        $defaultPages = $this->getDefaultPagesData();
+        foreach ($defaultPages as $dp) {
+            if (!empty($dp['is_in_sitemap'])) {
+                $loc = $this->buildFullUrl($dp['path']);
+                if (!isset($urls[$loc])) {
+                    $urls[$loc] = [
+                        'loc'        => $loc,
                         'lastmod'    => now()->toAtomString(),
-                        'changefreq' => $p['changefreq'],
-                        'priority'   => number_format((float) $p['priority'], 1, '.', ''),
-                        'title'      => $p['page_name'],
+                        'changefreq' => $dp['changefreq'] ?? 'weekly',
+                        'priority'   => number_format((float) ($dp['priority'] ?? 0.8), 1, '.', ''),
+                        'title'      => $dp['page_name'],
                     ];
                 }
             }
         }
 
+        // 2. Catalog Categories
+        $categories = [
+            ['name' => 'Corporate Electronics', 'slug' => 'Electronics'],
+            ['name' => 'Corporate Apparel', 'slug' => 'Apparel'],
+            ['name' => 'Kitchen & Dining Supplies', 'slug' => 'Home & Kitchen'],
+            ['name' => 'Office Furniture & Chairs', 'slug' => 'Office'],
+        ];
+
+        if (Schema::hasTable('categories')) {
+            try {
+                $dbCategories = Category::all();
+                foreach ($dbCategories as $cat) {
+                    $categories[] = [
+                        'name' => $cat->name,
+                        'slug' => $cat->slug ?? $cat->name,
+                    ];
+                }
+            } catch (\Throwable $e) {}
+        }
+
+        foreach ($categories as $cat) {
+            $catSlug = rawurlencode($cat['slug']);
+            $loc = $this->buildFullUrl('/products?category=' . $catSlug);
+            if (!isset($urls[$loc])) {
+                $urls[$loc] = [
+                    'loc'        => $loc,
+                    'lastmod'    => now()->toAtomString(),
+                    'changefreq' => 'daily',
+                    'priority'   => '0.8',
+                    'title'      => 'Category: ' . $cat['name'],
+                ];
+            }
+        }
+
+        // 3. Blog Topics / Categories
+        $blogTopics = ['Logistics', 'Management', 'Tutorials', 'Technology', 'Finance', 'Compliance'];
+        foreach ($blogTopics as $topic) {
+            $loc = $this->buildFullUrl('/blogs?category=' . rawurlencode($topic));
+            if (!isset($urls[$loc])) {
+                $urls[$loc] = [
+                    'loc'        => $loc,
+                    'lastmod'    => now()->toAtomString(),
+                    'changefreq' => 'weekly',
+                    'priority'   => '0.7',
+                    'title'      => 'Blog Topic: ' . $topic,
+                ];
+            }
+        }
+
+        // 4. Dynamic Items from Database (Item model)
         if (Schema::hasTable('items')) {
             try {
-                $items = Item::where('status', 'publish')->take(200)->get();
+                $items = Item::where('status', 'publish')->take(500)->get();
+                if ($items->isEmpty()) {
+                    $items = Item::take(500)->get();
+                }
                 foreach ($items as $item) {
-                    $urls[] = [
-                        'loc'        => url('/products?item=' . $item->id),
+                    $loc = $this->buildFullUrl('/products?item=' . $item->id);
+                    $urls[$loc] = [
+                        'loc'        => $loc,
                         'lastmod'    => $item->updated_at ? $item->updated_at->toAtomString() : now()->toAtomString(),
                         'changefreq' => 'weekly',
-                        'priority'   => '0.6',
+                        'priority'   => '0.7',
                         'title'      => $item->name,
                     ];
                 }
             } catch (\Throwable $e) {}
         }
 
-        return $urls;
+        // 5. Dynamic Products from Database (Product model)
+        if (Schema::hasTable('products')) {
+            try {
+                $products = Product::take(500)->get();
+                foreach ($products as $prod) {
+                    $loc = $this->buildFullUrl('/products?item=' . $prod->id);
+                    if (!isset($urls[$loc])) {
+                        $urls[$loc] = [
+                            'loc'        => $loc,
+                            'lastmod'    => $prod->updated_at ? $prod->updated_at->toAtomString() : now()->toAtomString(),
+                            'changefreq' => 'weekly',
+                            'priority'   => '0.7',
+                            'title'      => $prod->name,
+                        ];
+                    }
+                }
+            } catch (\Throwable $e) {}
+        }
+
+        // 6. Complete Verified Catalog Products (StockFlow Catalog)
+        $catalogProducts = [
+            ['id' => 1, 'name' => 'iPhone 15 Pro Max', 'category' => 'Electronics'],
+            ['id' => 2, 'name' => 'MacBook Air M3', 'category' => 'Electronics'],
+            ['id' => 3, 'name' => 'Sony WH-1000XM5', 'category' => 'Electronics'],
+            ['id' => 4, 'name' => "Men's Slim Fit Jeans", 'category' => 'Apparel'],
+            ['id' => 5, 'name' => 'Non-Stick Cookware Set', 'category' => 'Home & Kitchen'],
+            ['id' => 6, 'name' => 'Ergonomic Office Chair', 'category' => 'Office'],
+            ['id' => 7, 'name' => 'Wireless Charging Pad', 'category' => 'Electronics'],
+            ['id' => 8, 'name' => 'Running Sneakers Alpha', 'category' => 'Apparel'],
+            ['id' => 9, 'name' => 'Dell UltraSharp 32" Monitor', 'category' => 'Electronics'],
+            ['id' => 10, 'name' => 'Logistics Label Printer', 'category' => 'Office'],
+            ['id' => 11, 'name' => 'Steel Utility Storage Rack', 'category' => 'Office'],
+            ['id' => 12, 'name' => 'Premium Leather Boardroom Chair', 'category' => 'Office'],
+            ['id' => 13, 'name' => 'RFID Handheld Scanner Elite', 'category' => 'Electronics'],
+            ['id' => 14, 'name' => 'Automated Barcode Terminal', 'category' => 'Office'],
+            ['id' => 15, 'name' => 'Samsung Galaxy S25 Ultra', 'category' => 'Electronics'],
+            ['id' => 16, 'name' => 'Gaming Mechanical Keyboard', 'category' => 'Electronics'],
+            ['id' => 17, 'name' => '4K Action Camera Pro', 'category' => 'Electronics'],
+            ['id' => 18, 'name' => 'Smart Fitness Watch X', 'category' => 'Electronics'],
+            ['id' => 19, 'name' => 'Portable Bluetooth Speaker', 'category' => 'Electronics'],
+            ['id' => 20, 'name' => 'Minimalist Wooden Desk', 'category' => 'Office'],
+            ['id' => 21, 'name' => 'Adjustable Laptop Stand', 'category' => 'Office'],
+            ['id' => 22, 'name' => 'Ceramic Dinner Set', 'category' => 'Home & Kitchen'],
+            ['id' => 23, 'name' => 'Air Fryer XL', 'category' => 'Home & Kitchen'],
+            ['id' => 24, 'name' => 'Luxury Bedding Set', 'category' => 'Home & Kitchen'],
+            ['id' => 25, 'name' => "Men's Casual Hoodie", 'category' => 'Apparel'],
+            ['id' => 26, 'name' => "Women's Running Jacket", 'category' => 'Apparel'],
+            ['id' => 27, 'name' => 'Travel Backpack Explorer', 'category' => 'Apparel'],
+            ['id' => 28, 'name' => 'Professional DSLR Camera', 'category' => 'Electronics'],
+            ['id' => 29, 'name' => 'Noise Cancelling Earbuds', 'category' => 'Electronics'],
+            ['id' => 30, 'name' => 'Industrial Storage Cabinet', 'category' => 'Office'],
+            ['id' => 31, 'name' => 'Electric Kettle Pro', 'category' => 'Home & Kitchen'],
+        ];
+
+        foreach ($catalogProducts as $cp) {
+            $loc = $this->buildFullUrl('/products?item=' . $cp['id']);
+            if (!isset($urls[$loc])) {
+                $urls[$loc] = [
+                    'loc'        => $loc,
+                    'lastmod'    => now()->toAtomString(),
+                    'changefreq' => 'weekly',
+                    'priority'   => '0.7',
+                    'title'      => $cp['name'] . ' (' . $cp['category'] . ')',
+                ];
+            }
+        }
+
+        return array_values($urls);
     }
 
     /**
-     * Build XML Sitemap String
+     * Build XML Sitemap String compliant with sitemaps.org 0.9 standard
      */
-    protected function buildSitemapXml(array $urls): string
+    public function buildSitemapXml(array $urls): string
     {
         $xml = [];
         $xml[] = '<?xml version="1.0" encoding="UTF-8"?>';
         $xml[] = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
 
         foreach ($urls as $u) {
+            $lastmod = !empty($u['lastmod']) ? date('Y-m-d', strtotime($u['lastmod'])) : date('Y-m-d');
             $xml[] = '  <url>';
-            $xml[] = '    <loc>' . htmlspecialchars($u['loc']) . '</loc>';
-            $xml[] = '    <lastmod>' . $u['lastmod'] . '</lastmod>';
-            $xml[] = '    <changefreq>' . $u['changefreq'] . '</changefreq>';
-            $xml[] = '    <priority>' . $u['priority'] . '</priority>';
+            $xml[] = '    <loc>' . htmlspecialchars($u['loc'], ENT_XML1, 'UTF-8') . '</loc>';
+            $xml[] = '    <lastmod>' . $lastmod . '</lastmod>';
+            $xml[] = '    <changefreq>' . htmlspecialchars($u['changefreq'] ?? 'weekly', ENT_XML1, 'UTF-8') . '</changefreq>';
+            $xml[] = '    <priority>' . htmlspecialchars($u['priority'] ?? '0.8', ENT_XML1, 'UTF-8') . '</priority>';
             $xml[] = '  </url>';
         }
 
@@ -582,7 +762,7 @@ class SeoController extends Controller
     /**
      * Sync to public/sitemap.xml
      */
-    protected function syncSitemapFile(): void
+    public function syncSitemapFile(): void
     {
         try {
             $urls = $this->collectSitemapUrls();
@@ -625,7 +805,7 @@ class SeoController extends Controller
         }
 
         if (empty($content)) {
-            $content = "User-agent: *\nDisallow: /admin/\nDisallow: /portal/\nAllow: /\n\nSitemap: " . url('/sitemap.xml');
+            $content = "User-agent: *\nDisallow: /admin/\nDisallow: /portal/\nAllow: /\n\nSitemap: " . $this->buildFullUrl('/sitemap.xml');
         }
 
         return Response::make($content, 200, [
