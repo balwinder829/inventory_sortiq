@@ -5,8 +5,11 @@ use App\Http\Middleware\SuperAdminMiddleware;
 use App\Http\Middleware\CheckActiveUser;
 use App\Http\Middleware\SafePermissionMiddleware;
 use App\Http\Middleware\SafeRoleMiddleware;
+use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -15,6 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(SecurityHeaders::class);
+        $middleware->web(replace: [
+            ValidateCsrfToken::class => VerifyCsrfToken::class,
+        ]);
+
         $middleware->alias([
             'superadmin' => SuperAdminMiddleware::class,
             'permission' => SafePermissionMiddleware::class,
